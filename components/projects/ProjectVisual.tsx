@@ -1,8 +1,39 @@
+const socioverseShots = [
+  {
+    src: "/project-images/socioverse-home.jpg",
+    alt: "SocioVerse home with the profile panel, post composer, and photo feed",
+  },
+  {
+    src: "/project-images/socioverse-feed.jpg",
+    alt: "SocioVerse posts with photos, likes, and comments",
+  },
+] as const;
+
 export function ProjectVisual({ slug, large = false }: { slug: string; large?: boolean }) {
+  if (slug === "socioverse") {
+    const shots = large ? socioverseShots : socioverseShots.slice(0, 1);
+    return (
+      <div className={large ? "grid gap-4" : ""}>
+        {shots.map((shot) => (
+          <img
+            key={shot.src}
+            src={shot.src}
+            alt={shot.alt}
+            className={
+              large
+                ? "w-full rounded-[1.6rem] border border-white/10"
+                : "h-56 w-full rounded-[1.6rem] border border-white/10 object-cover object-top"
+            }
+          />
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className={`relative overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#0c0e16] ${large ? "h-80 sm:h-96" : "h-56"}`} aria-hidden="true">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(141,123,255,0.18),transparent_42%),radial-gradient(circle_at_80%_70%,rgba(110,162,255,0.14),transparent_40%)]" />
-      {slug === "geniai" ? <GeniaiArt large={large} /> : <SocioArt large={large} />}
+      <GeniaiArt large={large} />
     </div>
   );
 }
@@ -33,24 +64,3 @@ function GeniaiArt({ large }: { large: boolean }) {
   );
 }
 
-function SocioArt({ large }: { large: boolean }) {
-  return (
-    <div className="relative flex h-full flex-col gap-3 p-4">
-      <div className="flex gap-2">
-        {["Account", "Session", "Upload"].map((step, index) => (
-          <span key={step} className={`rounded-full px-3 py-1 font-mono text-[10px] tracking-wide ${index === 1 ? "bg-cyan/20 text-cyan" : "bg-white/5 text-faint"}`}>
-            {large ? step : index + 1}
-          </span>
-        ))}
-      </div>
-      <div className="grid flex-1 grid-cols-[1.3fr_0.7fr] gap-3">
-        <div className="space-y-2 rounded-2xl border border-white/10 bg-black/25 p-3">
-          <span className="block h-2 w-1/3 rounded-full bg-white/20" />
-          <span className="block h-12 rounded-xl bg-white/[0.04]" />
-          <span className="block h-2 w-2/3 rounded-full bg-white/10" />
-        </div>
-        <div className="rounded-2xl border border-dashed border-cyan/30 bg-cyan/5" />
-      </div>
-    </div>
-  );
-}
