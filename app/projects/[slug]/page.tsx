@@ -42,7 +42,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
       <div className="mt-10">
         <ProjectVisual slug={project.slug} large />
-        <p className="mt-3 text-sm text-faint">Conceptual preview of the described work. Not a product screenshot.</p>
       </div>
 
       <div className="mt-12 grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(260px,0.8fr)]">
@@ -54,34 +53,31 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </li>
           ))}
         </ul>
-        <aside className="glass h-fit rounded-3xl p-5">
-          <h2 className="font-display text-xl">Links</h2>
-          <p className="mt-2 text-sm leading-relaxed text-faint">
-            No live URL or repository is published here yet. Add them in lib/site.ts when they exist.
-          </p>
-          <div className="mt-5 space-y-3">
-            <ProjectLink label="Live site" href={project.liveUrl} />
-            <ProjectLink label="Repository" href={project.repositoryUrl} />
-          </div>
-        </aside>
+        <ProjectLinks liveUrl={project.liveUrl} repositoryUrl={project.repositoryUrl} />
       </div>
     </article>
   );
 }
 
-function ProjectLink({ label, href }: { label: string; href: string | null }) {
-  if (!href) {
-    return (
-      <p className="rounded-2xl border border-dashed border-white/15 px-4 py-3 text-sm text-faint">
-        {label} — not added yet
-      </p>
-    );
-  }
+function ProjectLinks({ liveUrl, repositoryUrl }: { liveUrl: string | null; repositoryUrl: string | null }) {
+  const links = [
+    liveUrl ? { label: "Live site", href: liveUrl } : null,
+    repositoryUrl ? { label: "GitHub", href: repositoryUrl } : null,
+  ].filter((link) => link !== null);
+
+  if (links.length === 0) return null;
 
   return (
-    <a className="button-secondary w-full" href={href} target="_blank" rel="noreferrer">
-      {label}
-      <ArrowUpRight size={15} aria-hidden="true" />
-    </a>
+    <aside className="glass h-fit rounded-3xl p-5">
+      <h2 className="font-display text-xl">Links</h2>
+      <div className="mt-5 space-y-3">
+        {links.map((link) => (
+          <a key={link.label} className="button-secondary w-full" href={link.href} target="_blank" rel="noreferrer">
+            {link.label}
+            <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </aside>
   );
 }

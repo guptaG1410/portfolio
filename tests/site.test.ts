@@ -2,11 +2,14 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { aboutStats, achievements, experience, nav, projects, site } from "../lib/site";
 
-test("project links are unpublished until explicitly set", () => {
-  for (const project of projects) {
-    assert.equal(project.liveUrl, null);
-    assert.equal(project.repositoryUrl, null);
-  }
+test("project links use published repositories and no invented demos", () => {
+  assert.deepEqual(
+    projects.map((project) => [project.slug, project.liveUrl, project.repositoryUrl]),
+    [
+      ["geniai", null, "https://github.com/guptaG1410/GenAi-Insurance-Chatbot"],
+      ["socioverse", null, "https://github.com/guptaG1410/SocioVerse"],
+    ],
+  );
 });
 
 test("leetcode uses the published profile unless overridden", () => {
@@ -30,6 +33,15 @@ test("project-specific about stats name the company", () => {
 test("navigation targets are unique", () => {
   const ids = nav.map((item) => item.id);
   assert.equal(new Set(ids).size, ids.length);
+});
+
+test("public copy does not include setup notes", () => {
+  const visible = [
+    ...aboutStats.map((stat) => stat.context),
+    ...achievements.map((metric) => metric.context),
+    site.intro,
+  ].join(" ");
+  assert.doesNotMatch(visible, /career-wide|lib\/site|RESEND_|NEXT_PUBLIC|not added yet/i);
 });
 
 test("experience entries keep their companies and dates", () => {

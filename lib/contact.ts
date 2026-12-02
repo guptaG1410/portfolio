@@ -10,7 +10,7 @@ export type ContactSuccess = { ok: true };
 
 export type ContactFailure = {
   ok: false;
-  code: "VALIDATION" | "NOT_CONFIGURED" | "RATE_LIMITED" | "DELIVERY_FAILED" | "FORBIDDEN";
+  code: "VALIDATION" | "USE_EMAIL" | "RATE_LIMITED" | "DELIVERY_FAILED" | "FORBIDDEN";
   message?: string;
   errors?: FieldErrors;
 };

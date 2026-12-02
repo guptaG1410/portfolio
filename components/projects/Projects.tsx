@@ -10,7 +10,7 @@ export function Projects() {
     <section id="projects" className="scroll-mt-24 py-20 md:py-28">
       <div className="shell">
         <SectionHeader index="05" eyebrow="Projects" title="Featured projects">
-          Two personal builds. Visuals are conceptual studies of the described work, not screenshots. Live and repository links stay empty until they are added.
+          GeniAI is an insurance workspace with conversational search. SocioVerse is a full-stack social platform.
         </SectionHeader>
         <div className="grid gap-6 lg:grid-cols-2">
           {projects.map((project) => (
@@ -28,10 +28,18 @@ export function Projects() {
                       </li>
                     ))}
                   </ul>
-                  <Link href={`/projects/${project.slug}`} className="button-ghost mt-6 w-fit px-0">
-                    View project
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </Link>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+                    <Link href={`/projects/${project.slug}`} className="button-ghost w-fit px-0">
+                      View project
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </Link>
+                    {project.repositoryUrl ? (
+                      <a className="button-ghost w-fit px-0" href={project.repositoryUrl} target="_blank" rel="noreferrer">
+                        GitHub
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
               </article>
             </Tilt>

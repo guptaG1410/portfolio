@@ -6,7 +6,7 @@ import { SectionHeader } from "@/components/ui/SectionHeader";
 import { contactMailto, validateContact, type ContactFailure, type ContactResponse, type FieldErrors } from "@/lib/contact";
 import { site } from "@/lib/site";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "success" | "handoff" | "error";
 
 export function Contact() {
   const [name, setName] = useState("");
@@ -51,16 +51,27 @@ export function Contact() {
       }
 
       const failure = data as ContactFailure;
+      if (failure.code === "USE_EMAIL") {
+        const href = contactMailto(parsed.data, site.email);
+        setStatus("handoff");
+        setBanner("Your note is ready in an email draft.");
+        setFallbackHref(href);
+        window.location.href = href;
+        return;
+      }
+
       setStatus("error");
       setErrors(failure.errors ?? {});
       setBanner(failure.message ?? "The message could not be sent.");
-      if (failure.code === "NOT_CONFIGURED") {
+      if (failure.code === "DELIVERY_FAILED") {
         setFallbackHref(contactMailto(parsed.data, site.email));
       }
     } catch {
-      setStatus("error");
-      setBanner("The message could not be sent. You can email directly instead.");
-      setFallbackHref(contactMailto(parsed.data, site.email));
+      const href = contactMailto(parsed.data, site.email);
+      setStatus("handoff");
+      setBanner("Your note is ready in an email draft.");
+      setFallbackHref(href);
+      window.location.href = href;
     }
   }
 
@@ -96,19 +107,14 @@ export function Contact() {
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </li>
-            <li>
-              {site.leetcodeUrl ? (
+            {site.leetcodeUrl ? (
+              <li>
                 <a className="inline-flex items-center gap-2 text-muted hover:text-text" href={site.leetcodeUrl} target="_blank" rel="noreferrer">
                   LeetCode
                   <ArrowUpRight size={14} aria-hidden="true" />
                 </a>
-              ) : (
-                <span className="text-faint">
-                  LeetCode
-                  <span className="mt-1 block text-xs">Add NEXT_PUBLIC_LEETCODE_URL to publish the profile link.</span>
-                </span>
-              )}
-            </li>
+              </li>
+            ) : null}
           </ul>
         </div>
 
@@ -127,20 +133,20 @@ export function Contact() {
               {status === "submitting" ? "Sending…" : "Send message"}
             </button>
             {banner ? (
-              <p role={status === "error" ? "alert" : "status"} className={status === "success" ? "text-sm text-ok" : "text-sm text-danger"}>
+              <p
+                role={status === "error" ? "alert" : "status"}
+                className={status === "error" ? "text-sm text-danger" : "text-sm text-ok"}
+              >
                 {banner}
               </p>
             ) : null}
           </div>
           {fallbackHref ? (
             <a className="button-ghost mt-3 px-0" href={fallbackHref}>
-              Open in email app
+              Email {site.email}
               <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           ) : null}
-          <p className="mt-4 text-xs leading-relaxed text-faint">
-            Messages send through Resend when RESEND_API_KEY, CONTACT_FROM_EMAIL, and CONTACT_TO_EMAIL are set. Until then, this form will not report a successful delivery.
-          </p>
         </form>
       </div>
     </section>

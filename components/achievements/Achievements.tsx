@@ -6,8 +6,8 @@ export function Achievements() {
   return (
     <section id="outcomes" className="scroll-mt-24 py-20 md:py-28">
       <div className="shell">
-        <SectionHeader index="07" eyebrow="Outcomes" title="Measured where the work happened.">
-          Each figure belongs to the project named with it. These are not career-wide averages.
+        <SectionHeader index="07" eyebrow="Outcomes" title="Selected results.">
+          From the Charmai and Misemind systems named with each figure.
         </SectionHeader>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {achievements.map((item) => (

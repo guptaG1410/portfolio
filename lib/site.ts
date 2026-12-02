@@ -68,13 +68,13 @@ export const aboutStats = [
   {
     value: "2.5+",
     label: "Years of experience",
-    context: "Professional tenure across the roles listed on this site.",
+    context: "Across Charmai Technologies, Misemind Technologies, and TGH Tech.",
   },
   {
     value: "95%",
     label: "Test coverage",
     context:
-      "Charmai Technologies — Jest and Playwright on that work, with 100% CI success. Not a career-wide average.",
+      "Charmai Technologies — Jest and Playwright on that work, with 100% CI success.",
   },
   {
     value: "4",
@@ -83,8 +83,8 @@ export const aboutStats = [
   },
   {
     value: "70+",
-    label: "Table schema",
-    context: "Charmai Technologies — PostgreSQL schema where nested queries were optimized.",
+    label: "PostgreSQL tables",
+    context: "Charmai Technologies — nested queries optimized on this schema.",
   },
 ] as const;
 
@@ -218,7 +218,7 @@ export type Project = {
   summary: string;
   technologies: string[];
   highlights: ProjectHighlight[];
-  /** Add a real URL later. Null means the link is intentionally unpublished. */
+  /** Null until a public demo exists. */
   liveUrl: string | null;
   repositoryUrl: string | null;
 };
@@ -250,7 +250,7 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: null,
-    repositoryUrl: null,
+    repositoryUrl: "https://github.com/guptaG1410/GenAi-Insurance-Chatbot",
   },
   {
     slug: "socioverse",
@@ -278,7 +278,7 @@ export const projects: Project[] = [
       },
     ],
     liveUrl: null,
-    repositoryUrl: null,
+    repositoryUrl: "https://github.com/guptaG1410/SocioVerse",
   },
 ];
 
@@ -355,7 +355,7 @@ export const education = {
   location: "New Delhi",
   dates: "August 2019 – July 2023",
   cgpa: "8.5",
-  note: "8.5 CGPA, listed on the resume as 85% equivalent.",
+  note: "Equivalent to 85%.",
   coursework: [
     "Data Structures",
     "Web Development",

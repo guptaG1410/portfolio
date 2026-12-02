@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   try {
     payload = await request.json();
   } catch {
-    return fail(400, { ok: false, code: "VALIDATION", errors: { message: "Send a JSON body." } });
+    return fail(400, { ok: false, code: "VALIDATION", message: "The message could not be sent." });
   }
 
   if (payload && typeof payload === "object" && "website" in payload) {
@@ -74,12 +74,14 @@ export async function POST(request: Request) {
   const from = process.env.CONTACT_FROM_EMAIL;
   const to = process.env.CONTACT_TO_EMAIL || site.email;
   if (!apiKey || !from || !to) {
-    return fail(503, {
-      ok: false,
-      code: "NOT_CONFIGURED",
-      message:
-        "Email delivery is not configured yet. Use the email link, or set RESEND_API_KEY, CONTACT_FROM_EMAIL, and CONTACT_TO_EMAIL.",
-    });
+    return Response.json(
+      {
+        ok: false,
+        code: "USE_EMAIL",
+        message: "Your note is ready in an email draft.",
+      },
+      { status: 200, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
   const safeName = parsed.data.name.replace(/[\r\n]/g, " ");
@@ -102,7 +104,7 @@ export async function POST(request: Request) {
     return fail(502, {
       ok: false,
       code: "DELIVERY_FAILED",
-      message: "The email service rejected the message. You can email directly instead.",
+      message: "The message could not be sent. Email me directly instead.",
     });
   }
 
