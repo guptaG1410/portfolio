@@ -7,7 +7,7 @@ test("project links use published repositories and no invented demos", () => {
     projects.map((project) => [project.slug, project.liveUrl, project.repositoryUrl]),
     [
       ["geniai", null, "https://github.com/guptaG1410/GenAi-Insurance-Chatbot"],
-      ["socioverse", null, "https://github.com/guptaG1410/SocioVerse"],
+      ["socioverse", "https://socioverse-m3br.onrender.com/", "https://github.com/guptaG1410/SocioVerse"],
     ],
   );
 });

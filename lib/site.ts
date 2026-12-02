@@ -277,7 +277,7 @@ export const projects: Project[] = [
         detail: "MongoDB for application data, with Redux Toolkit on the client.",
       },
     ],
-    liveUrl: null,
+    liveUrl: "https://socioverse-m3br.onrender.com/",
     repositoryUrl: "https://github.com/guptaG1410/SocioVerse",
   },
 ];

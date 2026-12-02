@@ -33,6 +33,12 @@ export function Projects() {
                       View project
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </Link>
+                    {project.liveUrl ? (
+                      <a className="button-ghost w-fit px-0" href={project.liveUrl} target="_blank" rel="noreferrer">
+                        Live site
+                        <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    ) : null}
                     {project.repositoryUrl ? (
                       <a className="button-ghost w-fit px-0" href={project.repositoryUrl} target="_blank" rel="noreferrer">
                         GitHub
